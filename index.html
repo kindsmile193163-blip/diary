@@ -90,6 +90,27 @@ img{display:block;image-rendering:pixelated}
 .bar .f{left:0;width:calc(min(var(--v),10)*7px);background:#e88a8f}
 .bar .o{left:70px;width:calc(max(var(--v) - 10,0)*7px);background:#f5cfd3;border-radius:0 2px 2px 0}
 .row[data-v="11"] .f,.row[data-v="12"] .f{border-radius:2px 0 0 2px}
+    
+    /* ---- 2페이지 전환 ---- */
+#stage[data-page="2"]{background-image:url(images/background2.png)}
+#stage[data-page="2"] > *:not(.p2):not(#nav):not(#tip){display:none}
+#stage:not([data-page="2"]) > .p2{display:none}
+
+#nav{left:291px;top:181px;width:16px;height:16px;z-index:6}
+#nav img{width:16px;height:16px}
+#nav:hover img{transform:translateX(1px)}
+#stage[data-page="2"] #nav img{transform:scaleX(-1)}              /* 2페이지에선 화살표가 반대 방향 */
+#stage[data-page="2"] #nav:hover img{transform:scaleX(-1) translateX(1px)}
+
+.txt{white-space:pre-line;overflow-y:auto;scrollbar-width:none}
+.txt::-webkit-scrollbar{display:none}
+#t-todo{left:40px;top:39px;width:100px;height:66px;line-height:12px}
+#t-dateL{left:24px;top:112px;width:50px;height:12px}
+#t-noteL{left:24px;top:127px;width:116px;height:68px}
+#t-dateR{left:183px;top:18px;width:60px;height:12px}
+#t-noteR{left:183px;top:33px;width:125px;height:88px}
+#photo{left:182px;top:124px;width:75px;height:56px;overflow:hidden}
+#photo img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
 </style>
 </head>
 <body>
@@ -139,7 +160,18 @@ img{display:block;image-rendering:pixelated}
   </div>
 
   <div id="tip" class="box"><h4></h4><p></p></div>
+<!-- 화살표 (두 페이지 공용) -->
+<button id="nav" aria-label="페이지 넘기기"><img src="images/arrow.png" alt="" onerror="this.style.visibility='hidden'"></button>
 
+<!-- ===== 2페이지 ===== -->
+<div class="p2 txt" id="t-todo">- 첫째 할 일
+- 둘째 할 일
+- 셋째 할 일</div>
+<div class="p2 txt" id="t-dateL">봄 1일</div>
+<div class="p2 txt" id="t-noteL">왼쪽 본문을 적어주세요.</div>
+<div class="p2 txt" id="t-dateR">봄 10일</div>
+<div class="p2 txt" id="t-noteR">오른쪽 본문을 적어주세요.</div>
+<div class="p2" id="photo"><img src="images/photo.png" alt="" onerror="this.style.visibility='hidden'"></div>
 </div></div>
 
 <script>
@@ -198,6 +230,12 @@ rows.forEach(r => r.querySelector('.lbl').addEventListener('click', e => {
   openTip(r.querySelector('.lbl'), r, r.querySelector('.nm').textContent, r.dataset.desc, 180, 130);
 }));
 document.addEventListener('click', closeTip);
+    document.getElementById('nav').addEventListener('click', e => {
+  e.stopPropagation();
+  if (typeof closeTip === 'function') closeTip();
+  const st = document.getElementById('stage');
+  st.dataset.page = st.dataset.page === '2' ? '1' : '2';
+});
 </script>
 </body>
 </html>
